@@ -9,6 +9,7 @@ export default function LandingPage() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('annual');
   const [activeRoleIndex, setActiveRoleIndex] = useState(0);
   const [simulatedResolved, setSimulatedResolved] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const roles = [
     'Web Agencies',
@@ -16,6 +17,29 @@ export default function LandingPage() {
     'Digital Consultancies',
     'High-Growth Studios'
   ];
+
+  // Prevent background scroll when mobile navigation drawer is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
+  // Close mobile drawer on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   // Animated counters state
   const [counters, setCounters] = useState({
@@ -115,92 +139,183 @@ export default function LandingPage() {
         { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, ease: 'power2.out', delay: 0.3 }
       );
 
-      // 5. Hero Dashboard 3D Mockup float-in
-      gsap.fromTo(
-        '.ref-dashboard-window',
-        { y: 50, opacity: 0, rotateX: 12, rotateY: -14 },
-        {
-          y: 0,
-          opacity: 1,
-          rotateX: 4,
-          rotateY: -8,
-          duration: 1.2,
-          ease: 'power3.out',
-          delay: 0.35
+      // 5. Hero Dashboard & Satellites (Responsive via MatchMedia)
+      const mm = gsap.matchMedia();
+
+      // Desktop & Tablets: 3D perspective, tilts and directional parallax scrub
+      mm.add('(min-width: 769px)', () => {
+        gsap.fromTo(
+          '.ref-dashboard-window',
+          { y: 50, opacity: 0, rotateX: 12, rotateY: -14 },
+          {
+            y: 0,
+            opacity: 1,
+            rotateX: 4,
+            rotateY: -8,
+            duration: 1.2,
+            ease: 'power3.out',
+            delay: 0.35
+          }
+        );
+
+        gsap.fromTo(
+          ['.ref-float-badge-globe', '.ref-float-badge-cloud', '.ref-float-badge-bell', '.ref-float-incident-card'],
+          { scale: 0.7, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'back.out(1.7)', delay: 0.7 }
+        );
+
+        if (heroRef.current) {
+          gsap.to('.ref-dashboard-window', {
+            y: -70,
+            rotateX: 14,
+            rotateY: 2,
+            scale: 0.94,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.1
+            }
+          });
+
+          gsap.to('.ref-float-badge-globe', {
+            y: -130,
+            x: 20,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.85
+            }
+          });
+
+          gsap.to('.ref-float-badge-cloud', {
+            y: -95,
+            x: -25,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.95
+            }
+          });
+
+          gsap.to('.ref-float-badge-bell', {
+            y: -115,
+            x: 25,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.15
+            }
+          });
+
+          gsap.to('.ref-float-incident-card', {
+            y: -45,
+            x: -15,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.2
+            }
+          });
         }
-      );
 
-      // Floating satellites orbital entrance
-      gsap.fromTo(
-        ['.ref-float-badge-globe', '.ref-float-badge-cloud', '.ref-float-badge-bell', '.ref-float-incident-card'],
-        { scale: 0.7, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'back.out(1.7)', delay: 0.7 }
-      );
-
-      // 6. HERO SCROLL-TRIGGERED PARALLAX (Apple / Linear 3D Scrub)
-      if (heroRef.current) {
-        gsap.to('.ref-dashboard-window', {
-          y: -70,
-          rotateX: 14,
-          rotateY: 2,
-          scale: 0.94,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.1
+        // Testimonials Section Parallax Entrance for Desktop
+        gsap.fromTo(
+          '.testimonial-card-left',
+          { x: -70, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#testimonials',
+              start: 'top 75%'
+            }
           }
-        });
-
-        gsap.to('.ref-float-badge-globe', {
-          y: -130,
-          x: 20,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.85
+        );
+        gsap.fromTo(
+          '.testimonial-card-center',
+          { y: 70, opacity: 0, scale: 0.94 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.85,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#testimonials',
+              start: 'top 75%'
+            }
           }
-        });
-
-        gsap.to('.ref-float-badge-cloud', {
-          y: -95,
-          x: -25,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.95
+        );
+        gsap.fromTo(
+          '.testimonial-card-right',
+          { x: 70, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#testimonials',
+              start: 'top 75%'
+            }
           }
-        });
+        );
+      });
 
-        gsap.to('.ref-float-badge-bell', {
-          y: -115,
-          x: 25,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.15
+      // Mobile devices: Flat, smooth entrance without perspective tilts that skew or create horizontal overflow
+      mm.add('(max-width: 768px)', () => {
+        gsap.fromTo(
+          '.ref-dashboard-window',
+          { y: 35, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.9,
+            ease: 'power2.out',
+            delay: 0.25
           }
-        });
+        );
 
-        gsap.to('.ref-float-incident-card', {
-          y: -45,
-          x: -15,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.2
+        gsap.fromTo(
+          '.ref-float-incident-card',
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: 'power2.out',
+            delay: 0.4
           }
-        });
-      }
+        );
+
+        gsap.fromTo(
+          ['.testimonial-card-left', '.testimonial-card-center', '.testimonial-card-right'],
+          { y: 35, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            stagger: 0.14,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#testimonials',
+              start: 'top 85%'
+            }
+          }
+        );
+      });
 
       // 7. Impact Stats Counter Animation via ScrollTrigger
       if (statsRef.current) {
@@ -278,50 +393,7 @@ export default function LandingPage() {
         });
       }
 
-      // 10. Testimonials Section Directional Parallax Entrance
-      gsap.fromTo(
-        '.testimonial-card-left',
-        { x: -70, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.85,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '#testimonials',
-            start: 'top 75%'
-          }
-        }
-      );
-      gsap.fromTo(
-        '.testimonial-card-center',
-        { y: 70, opacity: 0, scale: 0.94 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.85,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '#testimonials',
-            start: 'top 75%'
-          }
-        }
-      );
-      gsap.fromTo(
-        '.testimonial-card-right',
-        { x: 70, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.85,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '#testimonials',
-            start: 'top 75%'
-          }
-        }
-      );
+
 
       // 11. Pricing Cards Stagger & Pop
       if (pricingRef.current) {
@@ -385,11 +457,11 @@ export default function LandingPage() {
       {/* Top Public Navigation */}
       <header className="public-nav">
         <div className="site-container public-nav-inner">
-          <Link href="/" className="public-logo">
+          <Link href="/" className="public-logo" onClick={() => setMobileMenuOpen(false)}>
             <img
               src="/branding/logo-icon.png"
               alt="SiteReliant"
-              style={{ height: '34px', width: '34px', display: 'block', objectFit: 'contain' }}
+              style={{ height: '32px', width: '32px', display: 'block', objectFit: 'contain' }}
             />
             <span className="brand-logo-text">
               Site<span className="brand-accent">Reliant</span>
@@ -405,16 +477,106 @@ export default function LandingPage() {
           </nav>
 
           <div className="public-nav-actions">
-            <Link href="/login" className="public-nav-link" style={{ color: '#cbd5e1', fontWeight: 600 }}>
+            <Link href="/login" className="public-nav-link nav-signin-desktop" style={{ color: '#cbd5e1', fontWeight: 600 }}>
               Sign in
             </Link>
-            <Link href="/register" className="ref-btn-primary" style={{ padding: '9px 20px', fontSize: '13px' }}>
-              Start Free
+            <Link href="/register" className="ref-btn-primary nav-cta-btn" style={{ padding: '8px 18px', fontSize: '13px' }}>
+              <span>Start Free</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </Link>
+            {/* Mobile Navigation Toggle Button */}
+            <button
+              type="button"
+              className={`mobile-nav-toggle ${mobileMenuOpen ? 'open' : ''}`}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              <span className="hamburger-bar"></span>
+              <span className="hamburger-bar"></span>
+              <span className="hamburger-bar"></span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation Drawer */}
+        <div className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`}>
+          <div className="mobile-nav-inner">
+            <div className="mobile-nav-links">
+              <a href="#features" className="mobile-nav-item" onClick={() => setMobileMenuOpen(false)}>
+                <span className="mobile-nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                </span>
+                <span>Features</span>
+                <span className="mobile-nav-chevron">→</span>
+              </a>
+              <a href="#how-it-works" className="mobile-nav-item" onClick={() => setMobileMenuOpen(false)}>
+                <span className="mobile-nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </span>
+                <span>How It Works</span>
+                <span className="mobile-nav-chevron">→</span>
+              </a>
+              <a href="#testimonials" className="mobile-nav-item" onClick={() => setMobileMenuOpen(false)}>
+                <span className="mobile-nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </span>
+                <span>Agencies &amp; Proof</span>
+                <span className="mobile-nav-chevron">→</span>
+              </a>
+              <a href="#pricing" className="mobile-nav-item" onClick={() => setMobileMenuOpen(false)}>
+                <span className="mobile-nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </span>
+                <span>Agency Pricing</span>
+                <span className="mobile-nav-chevron">→</span>
+              </a>
+              <a href="#security" className="mobile-nav-item" onClick={() => setMobileMenuOpen(false)}>
+                <span className="mobile-nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span>Zero-Trust Security</span>
+                <span className="mobile-nav-chevron">→</span>
+              </a>
+              <Link href="/portal/acme-fintech" className="mobile-nav-item" onClick={() => setMobileMenuOpen(false)}>
+                <span className="mobile-nav-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                </span>
+                <span>Client Portal Demo</span>
+                <span className="mobile-nav-pill">Interactive</span>
+              </Link>
+            </div>
+
+            <div className="mobile-nav-actions">
+              <Link
+                href="/register"
+                className="ref-btn-primary"
+                style={{ width: '100%', justifyContent: 'center', padding: '13px 20px', fontSize: '14px' }}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Start 14-Day Free Trial
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </Link>
+              <Link
+                href="/login"
+                className="ref-btn-secondary"
+                style={{ width: '100%', justifyContent: 'center', padding: '12px 20px', fontSize: '14px' }}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Operator Sign In
+              </Link>
+            </div>
+
+            <div className="mobile-nav-status">
+              <span className="live-pulse-dot" style={{ width: '8px', height: '8px' }}></span>
+              <span>Global Probe Mesh Operational (99.99%)</span>
+            </div>
           </div>
         </div>
       </header>
@@ -739,70 +901,72 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                {/* Bottom Recent Incidents Table (Columns fully clear, no overlap) */}
+                {/* Bottom Recent Incidents Table */}
                 <div className="ref-mockup-table-card">
                   <div className="ref-chart-header" style={{ marginBottom: '6px' }}>
                     <span className="ref-chart-title">Recent Incidents</span>
                     <Link href="/login" style={{ fontSize: '9px', color: '#2563eb', fontWeight: 600 }}>View all</Link>
                   </div>
 
-                  <div className="ref-table-row" style={{ fontWeight: 600, color: '#94a3b8', fontSize: '9px' }}>
-                    <div>Site</div>
-                    <div>Status</div>
-                    <div>Issue</div>
-                    <div>Detected</div>
-                    <div>Remediation</div>
-                  </div>
-
-                  <div className="ref-table-row">
-                    <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#64748b' }}></span>
-                      example.com
+                  <div className="ref-mockup-table-scroll">
+                    <div className="ref-table-row" style={{ fontWeight: 600, color: '#94a3b8', fontSize: '9px' }}>
+                      <div>Site</div>
+                      <div>Status</div>
+                      <div>Issue</div>
+                      <div>Detected</div>
+                      <div>Remediation</div>
                     </div>
-                    <div>
-                      {simulatedResolved ? (
+
+                    <div className="ref-table-row">
+                      <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#64748b' }}></span>
+                        example.com
+                      </div>
+                      <div>
+                        {simulatedResolved ? (
+                          <span className="ref-status-pill ref-pill-resolved">● Resolved</span>
+                        ) : (
+                          <span className="ref-status-pill ref-pill-down">● Down</span>
+                        )}
+                      </div>
+                      <div style={{ color: '#475569' }}>
+                        {simulatedResolved ? 'Connection Restored' : 'Connection timeout'}
+                      </div>
+                      <div style={{ color: '#64748b' }}>2 mins ago</div>
+                      <div>
+                        {simulatedResolved ? (
+                          <span className="sim-verification-badge">✔ Verified (200 OK)</span>
+                        ) : (
+                          <span style={{ color: '#0284c7', fontWeight: 600 }}>Auto-Verifying...</span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="ref-table-row">
+                      <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#64748b' }}></span>
+                        shop.example.com
+                      </div>
+                      <div>
+                        <span className="ref-status-pill ref-pill-degraded">● Degraded</span>
+                      </div>
+                      <div style={{ color: '#475569' }}>High response time</div>
+                      <div style={{ color: '#64748b' }}>18 mins ago</div>
+                      <div style={{ color: '#64748b' }}>SLA 42 mins</div>
+                    </div>
+
+                    <div className="ref-table-row">
+                      <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#64748b' }}></span>
+                        api.example.com
+                      </div>
+                      <div>
                         <span className="ref-status-pill ref-pill-resolved">● Resolved</span>
-                      ) : (
-                        <span className="ref-status-pill ref-pill-down">● Down</span>
-                      )}
+                      </div>
+                      <div style={{ color: '#475569' }}>500 Server Error</div>
+                      <div style={{ color: '#64748b' }}>1 hour ago</div>
+                      <div style={{ color: '#16a34a', fontWeight: 600 }}>Closed · 2m MTTR</div>
                     </div>
-                    <div style={{ color: '#475569' }}>
-                      {simulatedResolved ? 'Connection Restored' : 'Connection timeout'}
-                    </div>
-                    <div style={{ color: '#64748b' }}>2 mins ago</div>
-                    <div>
-                      {simulatedResolved ? (
-                        <span className="sim-verification-badge">✔ Verified (200 OK)</span>
-                      ) : (
-                        <span style={{ color: '#0284c7', fontWeight: 600 }}>Auto-Verifying...</span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="ref-table-row">
-                    <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#64748b' }}></span>
-                      shop.example.com
-                    </div>
-                    <div>
-                      <span className="ref-status-pill ref-pill-degraded">● Degraded</span>
-                    </div>
-                    <div style={{ color: '#475569' }}>High response time</div>
-                    <div style={{ color: '#64748b' }}>18 mins ago</div>
-                    <div style={{ color: '#64748b' }}>SLA 42 mins</div>
-                  </div>
-
-                  <div className="ref-table-row">
-                    <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#64748b' }}></span>
-                      api.example.com
-                    </div>
-                    <div>
-                      <span className="ref-status-pill ref-pill-resolved">● Resolved</span>
-                    </div>
-                    <div style={{ color: '#475569' }}>500 Server Error</div>
-                    <div style={{ color: '#64748b' }}>1 hour ago</div>
-                    <div style={{ color: '#16a34a', fontWeight: 600 }}>Closed · 2m MTTR</div>
                   </div>
                 </div>
               </div>
@@ -1074,6 +1238,12 @@ export default function LandingPage() {
 
           <div className="testimonials-grid">
             <div className="testimonial-card spotlight-card testimonial-card-left" onMouseMove={handleMouseMove}>
+              <div className="testimonial-stars-row">
+                <div className="testimonial-stars" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </div>
+                <span className="testimonial-badge">Verified Agency</span>
+              </div>
               <p className="testimonial-quote">
                 &ldquo;SiteReliant turned client monitoring from an unpaid fire drill into a $4,200/month recurring maintenance retainer. Our clients love their private white-label portals.&rdquo;
               </p>
@@ -1087,6 +1257,12 @@ export default function LandingPage() {
             </div>
 
             <div className="testimonial-card spotlight-card testimonial-card-center" onMouseMove={handleMouseMove}>
+              <div className="testimonial-stars-row">
+                <div className="testimonial-stars" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </div>
+                <span className="testimonial-badge">Verified Agency</span>
+              </div>
               <p className="testimonial-quote">
                 &ldquo;When a client checkout broke at 2 AM on Black Friday, SiteReliant alerted our on-call dev with the exact failed selector and verified our deployment fix in under 4 minutes.&rdquo;
               </p>
@@ -1100,6 +1276,12 @@ export default function LandingPage() {
             </div>
 
             <div className="testimonial-card spotlight-card testimonial-card-right" onMouseMove={handleMouseMove}>
+              <div className="testimonial-stars-row">
+                <div className="testimonial-stars" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </div>
+                <span className="testimonial-badge">Verified Agency</span>
+              </div>
               <p className="testimonial-quote">
                 &ldquo;The branded monthly SLA reports give our agency complete credibility. We no longer argue about uptime — we simply hand over verified cryptographic proof.&rdquo;
               </p>
@@ -1297,7 +1479,12 @@ export default function LandingPage() {
           <div className="security-grid">
             <div className="security-card spotlight-card" onMouseMove={handleMouseMove}>
               <div className="security-card-scan" aria-hidden="true" />
-              <h4 className="security-card-title">Zero Outbound Data Leaks</h4>
+              <div className="security-card-header">
+                <div className="security-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h4 className="security-card-title">Zero Outbound Data Leaks</h4>
+              </div>
               <p className="security-card-desc">
                 Probes and browser runners execute in isolated egress sandboxes that strictly forbid access to private cloud metadata (169.254.169.254), internal LANs, or non-public agency infrastructure.
               </p>
@@ -1305,7 +1492,12 @@ export default function LandingPage() {
 
             <div className="security-card spotlight-card" onMouseMove={handleMouseMove}>
               <div className="security-card-scan" aria-hidden="true" />
-              <h4 className="security-card-title">Bank-Grade Secret Vault</h4>
+              <div className="security-card-header">
+                <div className="security-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <h4 className="security-card-title">Bank-Grade Secret Vault</h4>
+              </div>
               <p className="security-card-desc">
                 Client SMTP passwords, API keys, and webhook URLs are encrypted at rest with AES-256-GCM authenticated encryption. Secrets are permanently masked in the UI and never exposed in execution logs.
               </p>
@@ -1313,7 +1505,12 @@ export default function LandingPage() {
 
             <div className="security-card spotlight-card" onMouseMove={handleMouseMove}>
               <div className="security-card-scan" aria-hidden="true" />
-              <h4 className="security-card-title">Tamper-Proof Audit Proof</h4>
+              <div className="security-card-header">
+                <div className="security-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2"><polyline points="20 6 9 17 4 12"/><line x1="12" y1="19" x2="12" y2="19"/></svg>
+                </div>
+                <h4 className="security-card-title">Tamper-Proof Audit Proof</h4>
+              </div>
               <p className="security-card-desc">
                 Every detected outage, automated diagnosis, and engineer remediation is cryptographically timestamped and verified, giving your agency indisputable MTTR proof for client billing reviews.
               </p>
@@ -1323,21 +1520,25 @@ export default function LandingPage() {
       </section>
 
       {/* Final Call to Action */}
-      <section className="landing-section alt-bg" style={{ padding: '90px 0' }}>
+      <section className="landing-section alt-bg final-cta-section">
         <div className="site-container">
           <div className="final-cta-box spotlight-card" onMouseMove={handleMouseMove}>
-            <h2 style={{ fontSize: '40px', fontWeight: 800, color: '#ffffff', marginBottom: '16px', letterSpacing: '-0.02em' }}>
+            <div className="final-cta-pill">
+              <span className="live-pulse-dot" style={{ width: '6px', height: '6px' }}></span>
+              <span>14-DAY RISK-FREE TRIAL</span>
+            </div>
+            <h2 className="final-cta-title">
               Ready to protect your clients&apos; websites?
             </h2>
-            <p style={{ fontSize: '16px', color: '#cbd5e1', maxWidth: '620px', margin: '0 auto 36px auto', lineHeight: 1.6 }}>
+            <p className="final-cta-desc">
               Join 450+ web development agencies using SiteReliant to detect outages, verify remediations, and deliver high-margin white-label reports.
             </p>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
-              <Link href="/register" className="ref-btn-primary" style={{ padding: '14px 34px', fontSize: '15px' }}>
+            <div className="final-cta-btn-group">
+              <Link href="/register" className="ref-btn-primary final-cta-btn">
                 Start 14-day free trial
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </Link>
-              <Link href="/login" className="ref-btn-secondary" style={{ padding: '14px 30px', fontSize: '15px' }}>
+              <Link href="/login" className="ref-btn-secondary final-cta-btn">
                 Sign in to dashboard
               </Link>
             </div>
