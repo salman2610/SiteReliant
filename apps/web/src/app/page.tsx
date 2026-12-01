@@ -1208,6 +1208,19 @@ export default function LandingPage() {
 
           <div className="cine-footer-bottom">
             <div>&copy; {new Date().getFullYear()} SiteReliant Inc. All rights reserved.</div>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <span>Built by</span>
+              <a
+                href="https://salman2610.github.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cine-author-link"
+                title="Visit P Salmanul Faris's portfolio"
+              >
+                P SALMANUL FARIS
+                <ArrowUpRight size={12} />
+              </a>
+            </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span className="cine-sim-dot" />
               <span style={{ color: 'var(--warm-muted)' }}>Global Probe Network Operational (99.98%)</span>
