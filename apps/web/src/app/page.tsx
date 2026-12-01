@@ -13,16 +13,18 @@ import {
   Bell,
   Check,
   CheckCircle2,
-  Globe,
   Layers,
-  Lock,
   Play,
   RotateCcw,
-  Shield,
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
 import type { IncidentPhase } from '../components/landing/CinematicGlobe';
+import {
+  AgencyPortalMorph,
+  SecurityProtocolTheater,
+  TelemetryInstrument,
+} from '../components/landing/CinematicInstruments';
 import '../styles/landing.css';
 
 const CinematicGlobe = dynamic(
@@ -47,66 +49,155 @@ const INCIDENT_SEQUENCE: Array<{ phase: IncidentPhase; durationMs: number; label
   { phase: 'restored', durationMs: 4400, label: 'SERVICE RESTORED · SIMULATED DEMO' },
 ];
 
-const MONITORED_SITES = [
+const AUTOPSY_BEATS = [
   {
-    id: 'clientsite',
-    domain: 'demo.clientsite.in',
-    region: 'Mumbai · EU-West · US-East',
-    uptime: '99.98%',
-    p95: '184 ms',
-    sslIssuer: "Let's Encrypt E5 (TLS 1.3)",
-    sslDays: 68,
-    domainDays: 312,
-    bars: [
-      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1,
-      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1,
-    ],
+    time: '03:14',
+    sec: '02',
+    code: 'HTTP 503 · ORIGIN DOWN',
+    title: 'An origin silently drops.',
+    body: 'A routine dependency bump or unrenewed TLS certificate takes down your client’s primary endpoint. No alert fires because nobody is staring at a dashboard at 3 AM.',
+    ecg: 'M0,24 L48,24 L60,6 L72,40 L84,24 L132,24 L144,14 L156,30 L168,24 L320,24',
   },
   {
-    id: 'northstar',
-    domain: 'api.northstar.io',
-    region: 'Frankfurt · Singapore · Tokyo',
-    uptime: '99.99%',
-    p95: '92 ms',
-    sslIssuer: 'DigiCert Global G2 (TLS 1.3)',
-    sslDays: 142,
-    domainDays: 540,
-    bars: [
-      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-      1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-    ],
+    time: '03:16',
+    sec: '40',
+    code: '10× RETRY STORM',
+    title: 'Retry traffic floods the gateway.',
+    body: 'Webhooks, mobile apps and impatient visitors hammer the failing route. Connection pools saturate, turning a minor hiccup into a cascading database stall.',
+    ecg: 'M0,24 L40,24 L52,18 L64,28 L76,24 L110,24 L120,22 L130,26 L140,24 L320,24',
   },
   {
-    id: 'atelier',
-    domain: 'checkout.atelier.co',
-    region: 'New York · London · Sydney',
-    uptime: '99.95%',
-    p95: '248 ms',
-    sslIssuer: 'Cloudflare Universal (TLS 1.3)',
-    sslDays: 29,
-    domainDays: 84,
-    bars: [
-      1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-      1, 1, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-    ],
+    time: '03:28',
+    sec: '15',
+    code: 'CHECKOUT SILENT FAILURE',
+    title: 'Ping says 200 OK. Revenue is $0.',
+    body: 'Basic uptime checkers never notice a broken Stripe script or failed auth submit. Real customers hit a dead button while legacy monitors report all green.',
+    ecg: 'M0,24 L90,24 L98,21 L106,26 L114,24 L320,24',
+  },
+  {
+    time: '08:42',
+    sec: '00',
+    code: '5H 28M UNDETECTED',
+    title: 'Your client calls you first.',
+    body: 'The most expensive sentence in agency life: “Hey, is our website down?” Without a timeline, root cause or verified recovery proof, client trust evaporates.',
+    ecg: 'M0,24 L320,24',
   },
 ];
+
+const REFLEX_STAGES = [
+  {
+    num: '01',
+    title: 'Detect',
+    desc: 'Multi-region HTTP, TCP, DNS and headless Chromium runners confirm real outages in under 60 seconds with zero false-alarm noise.',
+    payload: 'PROBE [BOM, FRA, IAD] → HTTP/2 503 confirmed by 3/3 nodes · quorum=100%',
+    badge: '420ms QUORUM',
+  },
+  {
+    num: '02',
+    title: 'Diagnose',
+    desc: 'Capture exact response headers, DNS hops, TLS handshake timings and failed DOM selectors in the exact millisecond of failure.',
+    payload: 'ROOT_CAUSE: upstream_worker_pool_exhausted · TLS 1.3 OK (29ms) · DNS OK (11ms)',
+    badge: 'AUTO-TRIAGED',
+  },
+  {
+    num: '03',
+    title: 'Alert',
+    desc: 'Dispatch calm, actionable incident dossiers to Email, Slack or webhooks with direct remediation context for on-call engineers.',
+    payload: 'DISPATCH → #ops-oncall + agency@apexdigital.co · SLA countdown armed (15m)',
+    badge: 'SENT IN 1.2s',
+  },
+  {
+    num: '04',
+    title: 'Verify',
+    desc: 'Log your deployment fix and trigger an immediate global confirmation probe — signing cryptographic MTTR proof for your client.',
+    payload: 'VERIFY → HTTP/2 200 OK (84ms) across 3 regions · SHA-256 SLA receipt signed',
+    badge: 'VERIFIED PROOF',
+  },
+];
+
+const CONSOLE_ROWS = {
+  monitors: [
+    {
+      name: 'demo.clientsite.in',
+      client: 'Acme Fintech',
+      status: '200 OK',
+      tone: 'ok',
+      metric: '184 ms',
+      detail: 'BOM · FRA · IAD · TLS 1.3 valid (68d remaining) · Last check 9s ago',
+    },
+    {
+      name: 'api.northstar.io',
+      client: 'Northstar SaaS',
+      status: '200 OK',
+      tone: 'ok',
+      metric: '92 ms',
+      detail: 'FRA · SIN · NRT · GraphQL health assertion passed · Last check 14s ago',
+    },
+    {
+      name: 'checkout.atelier.co',
+      client: 'Atelier Commerce',
+      status: 'SLOW P95',
+      tone: 'warn',
+      metric: '412 ms',
+      detail: 'JFK · LHR · SYD · Payment gateway TLS spike detected · Cert expires in 29d',
+    },
+  ],
+  incidents: [
+    {
+      name: 'demo.clientsite.in · HTTP 503',
+      client: 'Acme Fintech',
+      status: 'VERIFIED FIX',
+      tone: 'ok',
+      metric: '3m 12s MTTR',
+      detail: 'Root cause: Upstream worker pool exhausted · Confirmed 200 OK across 3 regions',
+    },
+    {
+      name: 'checkout.atelier.co · Timeout',
+      client: 'Atelier Commerce',
+      status: 'CLOSED',
+      tone: 'ok',
+      metric: '4m 05s MTTR',
+      detail: 'Root cause: Gateway TLS handshake stall · Client SLA report auto-updated',
+    },
+  ],
+  journeys: [
+    {
+      name: 'Checkout Funnel (Cart → Pay)',
+      client: 'Atelier Commerce',
+      status: '6/6 PASSED',
+      tone: 'ok',
+      metric: '2.1s run',
+      detail: 'Headless Chromium (EU-West) · DOM assertions + visual diff passed',
+    },
+    {
+      name: 'Customer Portal Login Flow',
+      client: 'Acme Fintech',
+      status: '4/4 PASSED',
+      tone: 'ok',
+      metric: '1.4s run',
+      detail: 'Headless Chromium (US-East) · Auth token + dashboard render verified',
+    },
+  ],
+};
 
 export default function LandingPage() {
   const [navScrolled, setNavScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [phaseIdx, setPhaseIdx] = useState(1); // Start on Outage so visitor sees live action immediately
-  const [selectedSiteId, setSelectedSiteId] = useState('clientsite');
+  const [phaseIdx, setPhaseIdx] = useState(1);
+  const [activeBeat, setActiveBeat] = useState(0);
+  const [activeReflex, setActiveReflex] = useState(0);
   const [consoleTab, setConsoleTab] = useState<'monitors' | 'incidents' | 'journeys'>('monitors');
+  const [selectedRowIdx, setSelectedRowIdx] = useState(0);
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('annual');
 
   const rootRef = useRef<HTMLDivElement>(null);
 
   const currentStage = INCIDENT_SEQUENCE[phaseIdx];
   const phase = currentStage.phase;
-  const activeSite = MONITORED_SITES.find((s) => s.id === selectedSiteId) ?? MONITORED_SITES[0];
+  const activeConsoleRows = CONSOLE_ROWS[consoleTab];
+  const inspectedRow = activeConsoleRows[selectedRowIdx] ?? activeConsoleRows[0];
 
-  // Live simulated incident loop
+  // Live simulated hero globe lifecycle
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setPhaseIdx((prev) => (prev + 1) % INCIDENT_SEQUENCE.length);
@@ -114,11 +205,16 @@ export default function LandingPage() {
     return () => window.clearTimeout(timer);
   }, [phaseIdx, currentStage.durationMs]);
 
-  const replayScenario = () => {
-    setPhaseIdx(1);
-  };
+  // Continuous auto-sweep on Chapter 3 Reflex rail
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setActiveReflex((prev) => (prev + 1) % REFLEX_STAGES.length);
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, []);
 
-  // Lock body scroll when mobile drawer is open
+  const replayScenario = () => setPhaseIdx(1);
+
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
     return () => {
@@ -126,13 +222,13 @@ export default function LandingPage() {
     };
   }, [mobileMenuOpen]);
 
-  // Lenis Smooth Scroll + GSAP ScrollTrigger cinematic storytelling
+  // Lenis + GSAP ScrollTrigger Choreography
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     gsap.registerPlugin(ScrollTrigger);
-
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     let lenis: Lenis | null = null;
     let rafId = 0;
 
@@ -144,7 +240,6 @@ export default function LandingPage() {
       });
 
       lenis.on('scroll', ScrollTrigger.update);
-
       const raf = (time: number) => {
         lenis?.raf(time);
         rafId = requestAnimationFrame(raf);
@@ -152,14 +247,12 @@ export default function LandingPage() {
       rafId = requestAnimationFrame(raf);
     }
 
-    const onScroll = () => {
-      setNavScrolled(window.scrollY > 36);
-    };
+    const onScroll = () => setNavScrolled(window.scrollY > 36);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
     const ctx = gsap.context(() => {
-      // Top hairline scroll progress
+      // Hairline top scroll progress
       gsap.to('.cine-scroll-progress', {
         scaleX: 1,
         ease: 'none',
@@ -172,38 +265,146 @@ export default function LandingPage() {
       });
 
       if (!prefersReducedMotion) {
-        // Hero entrance stagger
+        // 1. Hero Kinetic Word-by-Word Masked Rise
         gsap.fromTo(
-          ['.cine-eyebrow', '.cine-hero-title', '.cine-hero-desc', '.cine-hero-ctas', '.cine-hero-pillars'],
-          { y: 26, opacity: 0 },
+          '.aw-word-inner',
+          { yPercent: 115, rotate: 2.5, opacity: 0 },
           {
-            y: 0,
+            yPercent: 0,
+            rotate: 0,
             opacity: 1,
-            duration: 0.85,
-            stagger: 0.1,
-            ease: 'power3.out',
+            duration: 1.05,
+            stagger: 0.09,
+            ease: 'power4.out',
             delay: 0.1,
           }
         );
 
-        // Chapter reveal animations
-        gsap.utils.toArray<HTMLElement>('.cine-reveal').forEach((el) => {
+        gsap.fromTo(
+          ['.cine-eyebrow', '.cine-hero-desc', '.cine-hero-ctas', '.cine-hero-pillars'],
+          { y: 28, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: 'power3.out', delay: 0.25 }
+        );
+
+        // 2. Hero Scroll-Scrubbed Parallax (full-bleed globe & typography depth)
+        gsap.to('.cine-globe-fullbleed', {
+          y: -70,
+          scale: 1.06,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.cine-hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+
+        gsap.to('.cine-hero-grid', {
+          y: -45,
+          opacity: 0.4,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.cine-hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+
+        // 3. Chapter Display Headlines — Masked Clip-Path Reveal on Scroll
+        gsap.utils.toArray<HTMLElement>('.aw-display, .aw-finale-title').forEach((titleEl) => {
           gsap.fromTo(
-            el,
-            { y: 36, opacity: 0 },
+            titleEl,
+            { clipPath: 'inset(0% 0% 100% 0%)', y: 44, opacity: 0.15 },
             {
+              clipPath: 'inset(0% 0% 0% 0%)',
               y: 0,
               opacity: 1,
-              duration: 0.8,
-              ease: 'power2.out',
+              duration: 0.95,
+              ease: 'power4.out',
               scrollTrigger: {
-                trigger: el,
-                start: 'top 84%',
+                trigger: titleEl,
+                start: 'top 86%',
                 once: true,
               },
             }
           );
         });
+
+        // 4. Kickers & Editorial Lead Paragraphs — Directional Slide
+        gsap.utils.toArray<HTMLElement>('.aw-kicker, .aw-lead').forEach((el) => {
+          gsap.fromTo(
+            el,
+            { x: -24, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
+        });
+
+        // 5. Chapter 2: Sync sticky outage clock with scroll beats
+        gsap.utils.toArray<HTMLElement>('.aw-beat').forEach((beatEl, idx) => {
+          ScrollTrigger.create({
+            trigger: beatEl,
+            start: 'top 58%',
+            end: 'bottom 42%',
+            onEnter: () => setActiveBeat(idx),
+            onEnterBack: () => setActiveBeat(idx),
+          });
+        });
+
+        // 6. Chapter 6: 3D Command Deck scroll-unfold (desktop)
+        const mm = gsap.matchMedia();
+        mm.add('(min-width: 900px)', () => {
+          gsap.fromTo(
+            '.aw-deck-frame',
+            { rotateX: 14, scale: 0.94, y: 36 },
+            {
+              rotateX: 0,
+              scale: 1,
+              y: 0,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '.aw-deck-stage',
+                start: 'top 84%',
+                end: 'top 26%',
+                scrub: 0.7,
+              },
+            }
+          );
+        });
+
+        // 7. Editorial instrument & block reveals
+        gsap.utils.toArray<HTMLElement>('.aw-reveal').forEach((el) => {
+          gsap.fromTo(
+            el,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 86%',
+                once: true,
+              },
+            }
+          );
+        });
+
+        // Refresh ScrollTrigger measurements after web fonts finish loading
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => ScrollTrigger.refresh());
+        }
       }
     }, rootRef);
 
@@ -219,6 +420,9 @@ export default function LandingPage() {
   const showDiagCard = phase === 'diagnosing' || phase === 'verifying' || phase === 'restored';
   const showRestoredCard = phase === 'restored' || phase === 'healthy';
 
+  const currentBeat = AUTOPSY_BEATS[activeBeat] ?? AUTOPSY_BEATS[0];
+  const currentReflex = REFLEX_STAGES[activeReflex] ?? REFLEX_STAGES[0];
+
   return (
     <div className="cine-landing" ref={rootRef}>
       <div className="cine-scroll-progress" aria-hidden="true" />
@@ -230,9 +434,11 @@ export default function LandingPage() {
       <header className={`cine-nav ${navScrolled ? 'scrolled' : ''}`}>
         <div className="cine-container cine-nav-inner">
           <Link href="/" className="cine-brand" onClick={() => setMobileMenuOpen(false)}>
-            <span className="cine-brand-shield">
-              <Shield size={18} strokeWidth={2.2} />
-            </span>
+            <img
+              src="/branding/logo-icon.png"
+              alt="SiteReliant"
+              style={{ height: '34px', width: '34px', display: 'block', objectFit: 'contain' }}
+            />
             <span className="cine-brand-text">
               <span className="cine-brand-name">SiteReliant</span>
               <span className="cine-brand-sub">Website Monitoring Platform</span>
@@ -271,11 +477,11 @@ export default function LandingPage() {
         <div className={`cine-mobile-drawer ${mobileMenuOpen ? 'open' : ''}`}>
           <div className="cine-mobile-links">
             <a href="#problem" onClick={() => setMobileMenuOpen(false)}>The Problem <span>→</span></a>
-            <a href="#solution" onClick={() => setMobileMenuOpen(false)}>How It Works <span>→</span></a>
+            <a href="#solution" onClick={() => setMobileMenuOpen(false)}>The Reflex <span>→</span></a>
             <a href="#monitoring" onClick={() => setMobileMenuOpen(false)}>Uptime &amp; SSL <span>→</span></a>
-            <a href="#security" onClick={() => setMobileMenuOpen(false)}>Security Checks <span>→</span></a>
-            <a href="#dashboard" onClick={() => setMobileMenuOpen(false)}>Product Console <span>→</span></a>
-            <a href="#agency" onClick={() => setMobileMenuOpen(false)}>Agency Workflow <span>→</span></a>
+            <a href="#security" onClick={() => setMobileMenuOpen(false)}>Security Audit <span>→</span></a>
+            <a href="#dashboard" onClick={() => setMobileMenuOpen(false)}>Command Deck <span>→</span></a>
+            <a href="#agency" onClick={() => setMobileMenuOpen(false)}>Agency Portals <span>→</span></a>
             <a href="#pricing" onClick={() => setMobileMenuOpen(false)}>Pricing <span>→</span></a>
           </div>
           <div className="cine-mobile-drawer-actions">
@@ -294,9 +500,18 @@ export default function LandingPage() {
          ===================================================================== */}
       <section className="cine-hero" id="top">
         <div className="cine-hero-horizon" aria-hidden="true" />
+        {/* Full-Bleed 100vw x 100vh Interactive Three.js + GLSL Globe */}
+        <CinematicGlobe phase={phase} />
+
+        {/* Bottom-left Kinetic Scroll Indicator */}
+        <a href="#problem" className="aw-scroll-cue" aria-label="Scroll to explore">
+          <span className="aw-scroll-mouse">
+            <span className="aw-scroll-wheel" />
+          </span>
+          <span>Scroll</span>
+        </a>
 
         <div className="cine-container cine-hero-grid">
-          {/* Left Editorial Column */}
           <div>
             <div className="cine-eyebrow">
               <span className="cine-eyebrow-slash">//</span>
@@ -304,9 +519,22 @@ export default function LandingPage() {
             </div>
 
             <h1 className="cine-hero-title">
-              The Internet
+              <span className="aw-word-mask">
+                <span className="aw-word-inner">The</span>
+              </span>{' '}
+              <span className="aw-word-mask">
+                <span className="aw-word-inner">Internet</span>
+              </span>
               <span className="cine-hero-title-italic">
-                Never Sleeps<span className="cine-hero-title-dot">.</span>
+                <span className="aw-word-mask">
+                  <span className="aw-word-inner aw-shimmer-orange">Never</span>
+                </span>{' '}
+                <span className="aw-word-mask">
+                  <span className="aw-word-inner aw-shimmer-orange">Sleeps</span>
+                </span>
+                <span className="aw-word-mask">
+                  <span className="aw-word-inner cine-hero-title-dot">.</span>
+                </span>
               </span>
             </h1>
 
@@ -346,7 +574,6 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Right Interactive Three.js + GLSL Globe Stage */}
           <div className="cine-hero-stage">
             <div className="cine-sim-bar">
               <span className={`cine-sim-dot ${phase}`} />
@@ -357,11 +584,7 @@ export default function LandingPage() {
               </button>
             </div>
 
-            <CinematicGlobe phase={phase} />
-
-            {/* Live Synced Telemetry HUD Cards */}
             <div className="cine-hud-stack">
-              {/* Alert Card */}
               <div className={`cine-hud-card alert ${showAlertCard ? 'active' : ''}`}>
                 <div className="cine-hud-alert-head">
                   <div>
@@ -375,17 +598,11 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <svg width="56" height="28" viewBox="0 0 56 28" aria-hidden="true">
-                    <polyline
-                      points="0,24 12,18 22,21 32,8 42,14 56,4"
-                      fill="none"
-                      stroke="#ef4444"
-                      strokeWidth="2"
-                    />
+                    <polyline points="0,24 12,18 22,21 32,8 42,14 56,4" fill="none" stroke="#ef4444" strokeWidth="2" />
                   </svg>
                 </div>
               </div>
 
-              {/* Diagnostic Pipeline Card */}
               <div className={`cine-hud-card diag ${showDiagCard ? 'active' : ''}`}>
                 <div className="cine-hud-diag-list">
                   <div className={`cine-hud-diag-item ${phase !== 'healthy' && phase !== 'outage' ? 'done' : ''}`}>
@@ -407,7 +624,6 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              {/* Restored Card */}
               <div className={`cine-hud-card restored ${showRestoredCard ? 'active' : ''}`}>
                 <div className="cine-hud-restored-row">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -418,12 +634,7 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <svg width="52" height="22" viewBox="0 0 52 22" aria-hidden="true">
-                    <polyline
-                      points="0,18 14,15 24,16 36,9 44,11 52,4"
-                      fill="none"
-                      stroke="#22c55e"
-                      strokeWidth="2"
-                    />
+                    <polyline points="0,18 14,15 24,16 36,9 44,11 52,4" fill="none" stroke="#22c55e" strokeWidth="2" />
                   </svg>
                 </div>
               </div>
@@ -431,7 +642,6 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* Bottom Trust Bar */}
         <div className="cine-trust-bar">
           <div className="cine-container cine-trust-inner">
             <div className="cine-trust-lead">
@@ -465,181 +675,301 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* =====================================================================
-          Chapter 2: The Problem — A Website Goes Offline
-         ===================================================================== */}
-      <section className="cine-chapter alt" id="problem">
-        <div className="cine-container">
-          <div className="cine-chapter-head cine-reveal">
-            <div className="cine-chapter-kicker">01 // THE PROBLEM</div>
-            <h2 className="cine-chapter-title">
-              A website goes offline. <em>An incident unfolds in silence.</em>
-            </h2>
-            <p className="cine-chapter-desc">
-              Most teams don&apos;t discover outages from telemetry — they discover them from an angry client email hours after checkout stopped converting.
-            </p>
-          </div>
-
-          <div className="cine-problem-grid cine-reveal">
-            <div className="cine-problem-card">
-              <span className="cine-problem-time">03:14:02 UTC</span>
-              <h3 className="cine-problem-title">Silent HTTP 503</h3>
-              <p className="cine-problem-text">
-                A routine deploy or expired TLS cert drops your origin. No one is looking at the dashboard.
-              </p>
-            </div>
-            <div className="cine-problem-card">
-              <span className="cine-problem-time">03:16:40 UTC</span>
-              <h3 className="cine-problem-title">10× Retry Surge</h3>
-              <p className="cine-problem-text">
-                Automated webhooks and clients hammer the failing endpoint, compounding database and gateway load.
-              </p>
-            </div>
-            <div className="cine-problem-card">
-              <span className="cine-problem-time">03:28:15 UTC</span>
-              <h3 className="cine-problem-title">Broken User Journeys</h3>
-              <p className="cine-problem-text">
-                Even when ping returns 200 OK, JavaScript errors silently break login forms and checkout buttons.
-              </p>
-            </div>
-            <div className="cine-problem-card">
-              <span className="cine-problem-time">08:42:00 UTC</span>
-              <h3 className="cine-problem-title">Your Client Calls First</h3>
-              <p className="cine-problem-text">
-                Trust erodes instantly when you have no timeline, no root cause, and no verified proof of recovery.
-              </p>
-            </div>
-          </div>
+      {/* Infinite Live Global Probe Telemetry Marquee */}
+      <div className="aw-ticker-wrap" aria-label="Live global probe telemetry">
+        <div className="aw-ticker-track">
+          {[0, 1].map((dup) => (
+            <React.Fragment key={dup}>
+              <span className="aw-ticker-item"><span className="aw-ticker-dot" /> <strong>BOM · MUMBAI</strong> 23ms</span>
+              <span className="aw-ticker-item"><span className="aw-ticker-dot" /> <strong>FRA · FRANKFURT</strong> 18ms</span>
+              <span className="aw-ticker-item"><span className="aw-ticker-dot" /> <strong>IAD · VIRGINIA</strong> 14ms</span>
+              <span className="aw-ticker-item"><span className="aw-ticker-dot" /> <strong>SIN · SINGAPORE</strong> 41ms</span>
+              <span className="aw-ticker-item"><span className="aw-ticker-dot orange" /> <strong>TLS 1.3</strong> AUTO-VERIFIED</span>
+              <span className="aw-ticker-item"><span className="aw-ticker-dot" /> <strong>NRT · TOKYO</strong> 52ms</span>
+              <span className="aw-ticker-item"><span className="aw-ticker-dot" /> <strong>SYD · SYDNEY</strong> 58ms</span>
+              <span className="aw-ticker-item"><span className="aw-ticker-dot orange" /> <strong>SSRF SANDBOX</strong> ZERO-TRUST EGRESS</span>
+              <span className="aw-ticker-item"><span className="aw-ticker-dot" /> <strong>LHR · LONDON</strong> 16ms</span>
+            </React.Fragment>
+          ))}
         </div>
-      </section>
+      </div>
 
       {/* =====================================================================
-          Chapter 3: The Solution — Detect, Diagnose, Alert, Verify
+          Chapter 2: The Problem — Sticky Documentary Outage Autopsy
          ===================================================================== */}
-      <section className="cine-chapter" id="solution">
+      <section className="aw-section crimson-wash" id="problem">
         <div className="cine-container">
-          <div className="cine-chapter-head cine-reveal">
-            <div className="cine-chapter-kicker">02 // THE SOLUTION</div>
-            <h2 className="cine-chapter-title">
-              SiteReliant detects, diagnoses and alerts — <em>before anyone notices.</em>
-            </h2>
-            <p className="cine-chapter-desc">
-              Every failure is cross-checked from distributed global probes, enriched with HTTP/TLS diagnostics, and verified automatically once repaired.
-            </p>
-          </div>
-
-          <div className="cine-solution-grid cine-reveal">
-            <div className="cine-solution-step active">
-              <span className="cine-step-num">STEP 01</span>
-              <h3 className="cine-step-title">Detect</h3>
-              <p className="cine-step-desc">
-                Multi-region HTTP, TCP, DNS and headless Chromium checks confirm real outages with zero false-positive noise.
+          <div className="aw-autopsy-grid">
+            {/* Sticky Left Documentary Clock & Flatlining ECG */}
+            <div className="aw-autopsy-sticky">
+              <div className="aw-kicker">01 · OUTAGE AUTOPSY</div>
+              <h2 className="aw-display">
+                An outage unfolds <em>in silence.</em>
+              </h2>
+              <p className="aw-lead" style={{ marginTop: '18px' }}>
+                Without continuous multi-region verification, failures compound for hours while your team sleeps — until a client sends the screenshot.
               </p>
-            </div>
-            <div className="cine-solution-step">
-              <span className="cine-step-num">STEP 02</span>
-              <h3 className="cine-step-title">Diagnose</h3>
-              <p className="cine-step-desc">
-                Capture response headers, DNS hops, TLS handshake timings and failed DOM selectors in the exact second of failure.
-              </p>
-            </div>
-            <div className="cine-solution-step">
-              <span className="cine-step-num">STEP 03</span>
-              <h3 className="cine-step-title">Alert</h3>
-              <p className="cine-step-desc">
-                Route actionable incident briefs to Email, Slack or webhooks with direct root-cause context for your on-call team.
-              </p>
-            </div>
-            <div className="cine-solution-step">
-              <span className="cine-step-num">STEP 04</span>
-              <h3 className="cine-step-title">Verify</h3>
-              <p className="cine-step-desc">
-                Log your fix and trigger an immediate verification probe — producing an auditable MTTR record for your client.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* =====================================================================
-          Chapter 4: Monitoring — Interactive Uptime & SSL Visualizations
-         ===================================================================== */}
-      <section className="cine-chapter alt" id="monitoring">
-        <div className="cine-container">
-          <div className="cine-chapter-head cine-reveal">
-            <div className="cine-chapter-kicker">03 // MONITORING</div>
-            <h2 className="cine-chapter-title">
-              Interactive uptime and <em>SSL intelligence.</em>
-            </h2>
-            <p className="cine-chapter-desc">
-              Inspect availability history, latency percentiles and certificate expiry across every client property from one unified telemetry canvas.
-            </p>
-          </div>
-
-          <div className="cine-monitor-shell cine-reveal">
-            <div className="cine-monitor-tabs">
-              <div className="cine-site-pills" role="tablist" aria-label="Select monitored website">
-                {MONITORED_SITES.map((site) => (
-                  <button
-                    key={site.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selectedSiteId === site.id}
-                    className={`cine-site-pill ${selectedSiteId === site.id ? 'active' : ''}`}
-                    onClick={() => setSelectedSiteId(site.id)}
-                  >
-                    <span className="cine-sim-dot" />
-                    <span>{site.domain}</span>
-                  </button>
-                ))}
-              </div>
-              <span className="cine-panel-label">SIMULATED TELEMETRY · 30s INTERVAL</span>
-            </div>
-
-            <div className="cine-monitor-grid">
-              <div className="cine-panel">
-                <div className="cine-panel-head">
-                  <span className="cine-panel-label">36-Day Availability Window</span>
-                  <span className="cine-badge-ok">{activeSite.uptime} Operational</span>
+              <div className="aw-clock-panel">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span className="aw-micro-lbl">INCIDENT TIMECODE (UTC)</span>
+                  <span className="aw-mono-tag" style={{ color: '#fca5a5', borderColor: 'rgba(239,68,68,0.35)' }}>
+                    {currentBeat.code}
+                  </span>
                 </div>
-                <div className="cine-uptime-bars" aria-label="Uptime history bars">
-                  {activeSite.bars.map((v, i) => (
-                    <span
-                      key={i}
-                      className={`cine-uptime-bar ${v === 2 ? 'warn' : v === 3 ? 'down' : ''}`}
-                      title={v === 1 ? '100% Operational' : v === 2 ? 'Elevated Latency' : 'Brief Incident (Resolved)'}
+                <div className="aw-clock-readout">
+                  {currentBeat.time}:<span>{currentBeat.sec}</span>
+                </div>
+                <div className="aw-micro-lbl" style={{ color: 'var(--warm-muted)' }}>
+                  SCROLL OR CLICK BEATS TO INSPECT CASCADE
+                </div>
+
+                <div className="aw-ecg-wrap">
+                  <svg viewBox="0 0 320 48" width="100%" height="48" preserveAspectRatio="none">
+                    <path
+                      d={currentBeat.ecg}
+                      fill="none"
+                      stroke="rgba(239, 68, 68, 0.25)"
+                      strokeWidth="1.5"
                     />
-                  ))}
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--warm-dim)' }}>
-                  <span>Probes: {activeSite.region}</span>
-                  <span>P95 Latency: <strong style={{ color: 'var(--warm-white)' }}>{activeSite.p95}</strong></span>
+                    <path
+                      className="aw-ecg-live"
+                      d={currentBeat.ecg}
+                      fill="none"
+                      stroke="#ef4444"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{ transition: 'd 0.45s ease' }}
+                    />
+                  </svg>
                 </div>
               </div>
+            </div>
 
-              <div className="cine-panel">
-                <div className="cine-panel-head">
-                  <span className="cine-panel-label">SSL &amp; Domain Health</span>
-                  <Lock size={14} color="#22c55e" />
+            {/* Right Editorial Beats */}
+            <div className="aw-autopsy-beats">
+              {AUTOPSY_BEATS.map((beat, idx) => (
+                <article
+                  key={beat.time}
+                  className={`aw-beat ${activeBeat === idx ? 'active' : ''}`}
+                  onClick={() => setActiveBeat(idx)}
+                  onMouseEnter={() => setActiveBeat(idx)}
+                >
+                  <div className="aw-beat-meta">
+                    <span>{beat.time}:{beat.sec} UTC</span>
+                    <span>//</span>
+                    <span>{beat.code}</span>
+                  </div>
+                  <h3 className="aw-beat-title">{beat.title}</h3>
+                  <p className="aw-beat-body">{beat.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          Chapter 3: The Solution — Architectural 4-Stage Signal Rail
+         ===================================================================== */}
+      <section className="aw-section obsidian-deep" id="solution">
+        <div className="cine-container">
+          <div className="aw-header-split aw-reveal">
+            <div>
+              <div className="aw-kicker">02 · THE REFLEX</div>
+              <h2 className="aw-display">
+                Detect, diagnose and verify — <em>in seconds.</em>
+              </h2>
+            </div>
+            <p className="aw-lead">
+              SiteReliant isn&apos;t another noisy ping list. It is a deterministic four-stage response engine that turns chaos into verified proof.
+            </p>
+          </div>
+
+          <div className="aw-rail-wrap aw-reveal">
+            <div className="aw-rail-track" aria-hidden="true">
+              <div
+                className="aw-rail-beam"
+                style={{ width: `${((activeReflex + 1) / REFLEX_STAGES.length) * 100}%` }}
+              />
+            </div>
+
+            <div className="aw-reflex-grid">
+              {REFLEX_STAGES.map((stage, idx) => (
+                <button
+                  key={stage.num}
+                  type="button"
+                  className={`aw-reflex-node ${activeReflex === idx ? 'active' : ''}`}
+                  onMouseEnter={() => setActiveReflex(idx)}
+                  onClick={() => setActiveReflex(idx)}
+                >
+                  <div className="aw-reflex-num">{stage.num}</div>
+                  <div className="aw-reflex-title">{stage.title}</div>
+                  <p className="aw-reflex-desc">{stage.desc}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Live Telemetry Payload Bar synced to active stage */}
+          <div className="aw-reflex-terminal aw-reveal">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--warm-white)' }}>
+              <Terminal size={15} color="#f97316" />
+              <span>{currentReflex.payload}</span>
+            </div>
+            <span className="aw-mono-tag accent">{currentReflex.badge}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          Chapter 4: Monitoring — Luxury Oscilloscope & SSL Instrument
+         ===================================================================== */}
+      <section className="aw-section emerald-wash" id="monitoring">
+        <div className="cine-container">
+          <div className="aw-header-split aw-reveal">
+            <div>
+              <div className="aw-kicker">03 · TELEMETRY INSTRUMENT</div>
+              <h2 className="aw-display">
+                Uptime &amp; SSL, <em>rendered with precision.</em>
+              </h2>
+            </div>
+            <p className="aw-lead">
+              Switch endpoints to inspect real-time latency waveforms, 48-day LED availability matrices, and orbital TLS certificate lifespans.
+            </p>
+          </div>
+
+          <div className="aw-reveal">
+            <TelemetryInstrument />
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          Chapter 5: Security — Interactive Protocol Audit Theater
+         ===================================================================== */}
+      <section className="aw-section obsidian-deep" id="security">
+        <div className="cine-container">
+          <div className="aw-header-split aw-reveal">
+            <div>
+              <div className="aw-kicker">04 · ZERO-TRUST SECURITY</div>
+              <h2 className="aw-display">
+                DNS, redirects and <em>hardened headers.</em>
+              </h2>
+            </div>
+            <p className="aw-lead">
+              Every probe executes inside an SSRF-isolated egress sandbox while auditing DNSSEC, canonical HTTPS hops and strict transport policies.
+            </p>
+          </div>
+
+          <div className="aw-reveal">
+            <SecurityProtocolTheater />
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          Chapter 6: Dashboard — 3D Scroll-Unfolding Command Deck
+         ===================================================================== */}
+      <section className="aw-section" id="dashboard">
+        <div className="cine-container">
+          <div className="aw-header-split aw-reveal">
+            <div>
+              <div className="aw-kicker">05 · THE COMMAND DECK</div>
+              <h2 className="aw-display">
+                One calm console for <em>every client site.</em>
+              </h2>
+            </div>
+            <p className="aw-lead">
+              Click any tab or row below to inspect live multi-region endpoints, verified incident MTTRs, and headless Chromium browser journeys.
+            </p>
+          </div>
+
+          <div className="aw-deck-stage">
+            <div className="aw-deck-frame">
+              <div className="cine-product-topbar">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                  <div className="cine-window-dots"><span /><span /><span /></div>
+                  <span className="cine-panel-label">app.sitereliant.io / agency-ops</span>
                 </div>
-                <div className="cine-ssl-list">
-                  <div className="cine-ssl-row">
-                    <span className="cine-ssl-key">Certificate Issuer</span>
-                    <span className="cine-ssl-val">{activeSite.sslIssuer}</span>
+                <span className="aw-mono-tag" style={{ color: '#86efac' }}>● 48 MONITORS STREAMING</span>
+              </div>
+
+              <div className="aw-deck-shell">
+                <aside className="aw-deck-sidebar">
+                  <button
+                    type="button"
+                    className={`aw-deck-nav-btn ${consoleTab === 'monitors' ? 'active' : ''}`}
+                    onClick={() => { setConsoleTab('monitors'); setSelectedRowIdx(0); }}
+                  >
+                    <span>Live Monitors</span>
+                    <span className="aw-micro-lbl">48</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`aw-deck-nav-btn ${consoleTab === 'incidents' ? 'active' : ''}`}
+                    onClick={() => { setConsoleTab('incidents'); setSelectedRowIdx(0); }}
+                  >
+                    <span>Incidents</span>
+                    <span className="aw-micro-lbl">2</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`aw-deck-nav-btn ${consoleTab === 'journeys' ? 'active' : ''}`}
+                    onClick={() => { setConsoleTab('journeys'); setSelectedRowIdx(0); }}
+                  >
+                    <span>Browser Journeys</span>
+                    <span className="aw-micro-lbl">12</span>
+                  </button>
+                </aside>
+
+                <div className="aw-deck-main">
+                  <div className="cine-table-wrap">
+                    <table className="cine-data-table">
+                      <thead>
+                        <tr>
+                          <th>Target</th>
+                          <th>Client Workspace</th>
+                          <th>State</th>
+                          <th>Telemetry</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {activeConsoleRows.map((row, idx) => (
+                          <tr
+                            key={row.name}
+                            className="aw-deck-row-btn"
+                            onClick={() => setSelectedRowIdx(idx)}
+                            style={selectedRowIdx === idx ? { background: 'rgba(249,115,22,0.08)' } : undefined}
+                          >
+                            <td style={{ color: 'var(--warm-white)', fontWeight: 600 }}>{row.name}</td>
+                            <td>{row.client}</td>
+                            <td>
+                              <span className={row.tone === 'ok' ? 'cine-badge-ok' : 'cine-badge-orange'}>
+                                ● {row.status}
+                              </span>
+                            </td>
+                            <td style={{ fontFamily: 'var(--font-mono)', fontSize: '12px' }}>{row.metric}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
-                  <div className="cine-ssl-row">
-                    <span className="cine-ssl-key">TLS Expiry</span>
-                    <span className="cine-ssl-val" style={{ color: activeSite.sslDays < 35 ? '#fb923c' : '#86efac' }}>
-                      {activeSite.sslDays} days remaining
-                    </span>
-                  </div>
-                  <div className="cine-ssl-row">
-                    <span className="cine-ssl-key">Domain Registration</span>
-                    <span className="cine-ssl-val">{activeSite.domainDays} days remaining</span>
-                  </div>
-                  <div className="cine-ssl-row">
-                    <span className="cine-ssl-key">Auto-Alert Thresholds</span>
-                    <span className="cine-ssl-val">30d · 14d · 7d</span>
+
+                  {/* Interactive Inspector Strip */}
+                  <div className="aw-inspector-strip">
+                    <div>
+                      <div className="aw-micro-lbl" style={{ color: 'var(--signal-orange-bright)', marginBottom: '4px' }}>
+                        INSPECTING · {inspectedRow.name}
+                      </div>
+                      <div style={{ color: 'var(--warm-white)', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
+                        {inspectedRow.detail}
+                      </div>
+                    </div>
+                    <Link href="/register" className="cine-nav-cta">
+                      Open Full Console <ArrowUpRight size={13} />
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -649,367 +979,98 @@ export default function LandingPage() {
       </section>
 
       {/* =====================================================================
-          Chapter 5: Security — DNS, Redirects & Security-Header Checks
+          Chapter 7: Agency Workflow — Morphing White-Label Portal + Pull Quotes
          ===================================================================== */}
-      <section className="cine-chapter" id="security">
+      <section className="aw-section obsidian-deep" id="agency">
         <div className="cine-container">
-          <div className="cine-chapter-head cine-reveal">
-            <div className="cine-chapter-kicker">04 // SECURITY</div>
-            <h2 className="cine-chapter-title">
-              DNS, redirects and <em>security-header checks.</em>
-            </h2>
-            <p className="cine-chapter-desc">
-              Catch misconfigured DNS records, broken redirect loops and missing HTTP security headers — executed inside zero-trust SSRF-isolated probe sandboxes.
+          <div className="aw-header-split aw-reveal">
+            <div>
+              <div className="aw-kicker">06 · AGENCY WORKFLOW</div>
+              <h2 className="aw-display">
+                Your brand on the portal. <em>Our engine underneath.</em>
+              </h2>
+            </div>
+            <p className="aw-lead">
+              Switch agency profiles below to see how white-label status pages and verified monthly SLA reports turn maintenance into recurring revenue.
             </p>
           </div>
 
-          <div className="cine-security-grid cine-reveal">
-            <div className="cine-sec-card">
-              <Globe size={20} color="#f97316" />
-              <h3 className="cine-sec-title">DNS Integrity Watch</h3>
-              <p className="cine-sec-sub">
-                Continuous resolution diffs alert you immediately when A, AAAA, CNAME or MX records drift unexpectedly.
-              </p>
-              <div className="cine-code-list">
-                <div className="cine-code-row">
-                  <span>A · 104.21.48.192</span>
-                  <span className="cine-badge-ok">VERIFIED</span>
-                </div>
-                <div className="cine-code-row">
-                  <span>CAA · letsencrypt.org</span>
-                  <span className="cine-badge-ok">VALID</span>
-                </div>
-                <div className="cine-code-row">
-                  <span>DNSSEC · Chain</span>
-                  <span className="cine-badge-ok">SIGNED</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="cine-sec-card">
-              <Terminal size={20} color="#f97316" />
-              <h3 className="cine-sec-title">Redirect Chain Tracing</h3>
-              <p className="cine-sec-sub">
-                Verify canonical HTTP→HTTPS hops, detect infinite redirect loops and enforce strict TLS handshakes.
-              </p>
-              <div className="cine-code-list">
-                <div className="cine-code-row">
-                  <span>http:// → https://</span>
-                  <span className="cine-badge-orange">301 · 18ms</span>
-                </div>
-                <div className="cine-code-row">
-                  <span>https://clientsite.in</span>
-                  <span className="cine-badge-ok">200 OK · 94ms</span>
-                </div>
-                <div className="cine-code-row">
-                  <span>SSRF Egress Guard</span>
-                  <span className="cine-badge-ok">ISOLATED</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="cine-sec-card">
-              <ShieldCheck size={20} color="#22c55e" />
-              <h3 className="cine-sec-title">Security Headers &amp; Vault</h3>
-              <p className="cine-sec-sub">
-                Audit HSTS, CSP and frame protections on every probe, while keeping agency credentials locked in AES-256-GCM.
-              </p>
-              <div className="cine-code-list">
-                <div className="cine-code-row">
-                  <span>Strict-Transport-Security</span>
-                  <span className="cine-badge-ok">PASS</span>
-                </div>
-                <div className="cine-code-row">
-                  <span>Content-Security-Policy</span>
-                  <span className="cine-badge-ok">PASS</span>
-                </div>
-                <div className="cine-code-row">
-                  <span>Vault Encryption</span>
-                  <span className="cine-badge-ok">AES-256-GCM</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          Chapter 6: Dashboard — Real SiteReliant Product Interface
-         ===================================================================== */}
-      <section className="cine-chapter alt" id="dashboard">
-        <div className="cine-container">
-          <div className="cine-chapter-head cine-reveal">
-            <div className="cine-chapter-kicker">05 // PRODUCT INTERFACE</div>
-            <h2 className="cine-chapter-title">
-              Command every client site from <em>one calm console.</em>
-            </h2>
-            <p className="cine-chapter-desc">
-              Built for operational clarity: live multi-protocol monitors, synthetic Chromium journeys and auditable incident timelines in a single workspace.
-            </p>
+          <div className="aw-reveal">
+            <AgencyPortalMorph />
           </div>
 
-          <div className="cine-product-frame cine-reveal">
-            <div className="cine-product-topbar">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <div className="cine-window-dots">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="cine-panel-label">app.sitereliant.io / workspace</span>
-              </div>
-
-              <div className="cine-product-tabs">
-                <button
-                  type="button"
-                  className={`cine-product-tab ${consoleTab === 'monitors' ? 'active' : ''}`}
-                  onClick={() => setConsoleTab('monitors')}
-                >
-                  Live Monitors
-                </button>
-                <button
-                  type="button"
-                  className={`cine-product-tab ${consoleTab === 'incidents' ? 'active' : ''}`}
-                  onClick={() => setConsoleTab('incidents')}
-                >
-                  Incident Timeline
-                </button>
-                <button
-                  type="button"
-                  className={`cine-product-tab ${consoleTab === 'journeys' ? 'active' : ''}`}
-                  onClick={() => setConsoleTab('journeys')}
-                >
-                  Browser Journeys
-                </button>
-              </div>
-            </div>
-
-            <div className="cine-product-body">
-              <div className="cine-product-kpis">
-                <div className="cine-kpi-box">
-                  <div className="cine-kpi-lbl">Monitored Endpoints</div>
-                  <div className="cine-kpi-val">48</div>
-                </div>
-                <div className="cine-kpi-box">
-                  <div className="cine-kpi-lbl">30-Day Fleet Uptime</div>
-                  <div className="cine-kpi-val" style={{ color: '#22c55e' }}>99.98%</div>
-                </div>
-                <div className="cine-kpi-box">
-                  <div className="cine-kpi-lbl">Open Incidents</div>
-                  <div className="cine-kpi-val" style={{ color: '#fb923c' }}>0</div>
-                </div>
-                <div className="cine-kpi-box">
-                  <div className="cine-kpi-lbl">Avg. Verified MTTR</div>
-                  <div className="cine-kpi-val">3m 18s</div>
-                </div>
-              </div>
-
-              <div className="cine-table-wrap">
-                {consoleTab === 'monitors' && (
-                  <table className="cine-data-table">
-                    <thead>
-                      <tr>
-                        <th>Endpoint</th>
-                        <th>Client</th>
-                        <th>Status</th>
-                        <th>Latency</th>
-                        <th>SSL</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td style={{ color: 'var(--warm-white)', fontWeight: 600 }}>demo.clientsite.in</td>
-                        <td>Acme Fintech</td>
-                        <td><span className="cine-badge-ok">● 200 OK</span></td>
-                        <td>184 ms</td>
-                        <td>Valid (68d)</td>
-                      </tr>
-                      <tr>
-                        <td style={{ color: 'var(--warm-white)', fontWeight: 600 }}>api.northstar.io</td>
-                        <td>Northstar SaaS</td>
-                        <td><span className="cine-badge-ok">● 200 OK</span></td>
-                        <td>92 ms</td>
-                        <td>Valid (142d)</td>
-                      </tr>
-                      <tr>
-                        <td style={{ color: 'var(--warm-white)', fontWeight: 600 }}>checkout.atelier.co</td>
-                        <td>Atelier Commerce</td>
-                        <td><span className="cine-badge-orange">● Slow P95</span></td>
-                        <td>412 ms</td>
-                        <td>Renew in 29d</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                )}
-
-                {consoleTab === 'incidents' && (
-                  <table className="cine-data-table">
-                    <thead>
-                      <tr>
-                        <th>Incident</th>
-                        <th>Root Cause</th>
-                        <th>Detected</th>
-                        <th>Verification</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td style={{ color: 'var(--warm-white)', fontWeight: 600 }}>demo.clientsite.in · HTTP 503</td>
-                        <td>Upstream worker pool exhausted</td>
-                        <td>14 mins ago</td>
-                        <td><span className="cine-badge-ok">✓ Verified 200 OK</span></td>
-                      </tr>
-                      <tr>
-                        <td style={{ color: 'var(--warm-white)', fontWeight: 600 }}>checkout.atelier.co · Timeout</td>
-                        <td>Payment gateway TLS latency spike</td>
-                        <td>Yesterday</td>
-                        <td><span className="cine-badge-ok">✓ Closed · 4m MTTR</span></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                )}
-
-                {consoleTab === 'journeys' && (
-                  <table className="cine-data-table">
-                    <thead>
-                      <tr>
-                        <th>Synthetic Journey</th>
-                        <th>Steps Verified</th>
-                        <th>Runner</th>
-                        <th>Last Run</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td style={{ color: 'var(--warm-white)', fontWeight: 600 }}>Checkout Funnel (Cart → Pay)</td>
-                        <td>6 / 6 DOM assertions</td>
-                        <td>Chromium · EU-West</td>
-                        <td><span className="cine-badge-ok">✓ Passed · 2.1s</span></td>
-                      </tr>
-                      <tr>
-                        <td style={{ color: 'var(--warm-white)', fontWeight: 600 }}>Customer Portal Login</td>
-                        <td>4 / 4 Auth checks</td>
-                        <td>Chromium · US-East</td>
-                        <td><span className="cine-badge-ok">✓ Passed · 1.4s</span></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          Chapter 7: Agency Workflow — Multiple Sites, Incidents & Client Visibility
-         ===================================================================== */}
-      <section className="cine-chapter" id="agency">
-        <div className="cine-container">
-          <div className="cine-chapter-head cine-reveal">
-            <div className="cine-chapter-kicker">06 // AGENCY WORKFLOW</div>
-            <h2 className="cine-chapter-title">
-              Multiple sites, incidents and <em>white-label client visibility.</em>
-            </h2>
-            <p className="cine-chapter-desc">
-              Turn reactive maintenance into a calm, high-margin retainer. Give every client a private status portal under your own agency brand.
-            </p>
-          </div>
-
-          <div className="cine-agency-grid cine-reveal">
-            <div className="cine-agency-card">
-              <div className="cine-panel-label" style={{ marginBottom: '12px' }}>MULTI-TENANT CLIENT ISOLATION</div>
-              <h3 className="cine-sec-title" style={{ marginBottom: '10px' }}>One agency login. Every client separated cleanly.</h3>
-              <p className="cine-sec-sub" style={{ marginBottom: '20px' }}>
-                Organize monitors, SLAs, custom SMTP alerts and monthly reports per client workspace — with zero cross-tenant leakage.
-              </p>
-              <Link href="/portal/acme-fintech" className="cine-btn-ghost">
-                <span>Preview White-Label Client Portal</span>
-                <ArrowUpRight size={14} />
-              </Link>
-            </div>
-
-            <div className="cine-agency-card">
-              <div className="cine-panel-label" style={{ marginBottom: '12px' }}>VERIFIED SLA REPORTING</div>
-              <h3 className="cine-sec-title" style={{ marginBottom: '10px' }}>Proof, not guesses, on every monthly invoice.</h3>
-              <p className="cine-sec-sub" style={{ marginBottom: '20px' }}>
-                Generate branded uptime &amp; incident resolution summaries showing exact downtime avoided and every verified repair.
-              </p>
-              <Link href="/register" className="cine-btn-primary">
-                <span>Launch Your Agency Workspace</span>
-                <ArrowUpRight size={14} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="cine-testimonials-row cine-reveal">
-            <div className="cine-quote-card">
-              <p className="cine-quote-text">
-                &ldquo;SiteReliant turned client monitoring from an unpaid fire drill into a $4,200/month recurring retainer. Clients love their white-label status portals.&rdquo;
+          {/* Editorial Pull-Quote Strip */}
+          <div className="aw-editorial-quotes aw-reveal">
+            <blockquote className="aw-pull-quote">
+              <p className="aw-pull-text">
+                &ldquo;Turned client monitoring from an unpaid fire drill into a $4,200/month recurring retainer.&rdquo;
               </p>
               <div>
                 <div className="cine-quote-author">Marcus Vance</div>
                 <div className="cine-quote-role">Head of Engineering, Apex Digital</div>
               </div>
-            </div>
+            </blockquote>
 
-            <div className="cine-quote-card">
-              <p className="cine-quote-text">
-                &ldquo;When a checkout broke at 2 AM, SiteReliant pinpointed the failed selector and verified our deployment recovery in under four minutes.&rdquo;
+            <blockquote className="aw-pull-quote">
+              <p className="aw-pull-text">
+                &ldquo;Pinpointed a 2 AM Black Friday checkout failure and verified our fix in under four minutes.&rdquo;
               </p>
               <div>
                 <div className="cine-quote-author">Elena Rostova</div>
                 <div className="cine-quote-role">VP Web Operations, CloudCraft</div>
               </div>
-            </div>
+            </blockquote>
 
-            <div className="cine-quote-card">
-              <p className="cine-quote-text">
-                &ldquo;Branded monthly SLA reports give our agency instant credibility. We no longer debate uptime — we hand over verified proof.&rdquo;
+            <blockquote className="aw-pull-quote">
+              <p className="aw-pull-text">
+                &ldquo;We never argue about uptime anymore — we hand over cryptographically verified SLA proof.&rdquo;
               </p>
               <div>
                 <div className="cine-quote-author">David Chen</div>
                 <div className="cine-quote-role">Founder, Horizon Interactive</div>
               </div>
-            </div>
+            </blockquote>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          Chapter 8: Pricing — Clean, Interactive Plans
+          Chapter 8: Pricing — Architectural Ledger
          ===================================================================== */}
-      <section className="cine-chapter alt" id="pricing">
+      <section className="aw-section" id="pricing">
         <div className="cine-container">
-          <div className="cine-chapter-head centered cine-reveal" style={{ marginBottom: '12px' }}>
-            <div className="cine-chapter-kicker">07 // PRICING</div>
-            <h2 className="cine-chapter-title">
-              Simple plans that scale <em>with your fleet.</em>
-            </h2>
-            <p className="cine-chapter-desc">
-              Per-agency pricing with zero hidden seat fees. Start every tier with a 14-day free trial.
-            </p>
-
-            <div className="cine-billing-toggle" role="group" aria-label="Billing cycle">
-              <button
-                type="button"
-                className={`cine-billing-btn ${billingCycle === 'monthly' ? 'active' : ''}`}
-                onClick={() => setBillingCycle('monthly')}
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                className={`cine-billing-btn ${billingCycle === 'annual' ? 'active' : ''}`}
-                onClick={() => setBillingCycle('annual')}
-              >
-                Annual <span className="cine-save-tag">Save 20%</span>
-              </button>
+          <div className="aw-header-split aw-reveal" style={{ marginBottom: '36px' }}>
+            <div>
+              <div className="aw-kicker">07 · PRICING</div>
+              <h2 className="aw-display">
+                Transparent tiers <em>built for fleets.</em>
+              </h2>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px' }}>
+              <p className="aw-lead">
+                Simple per-agency pricing with zero hidden seat fees. Every tier includes a 14-day free trial.
+              </p>
+              <div className="cine-billing-toggle" style={{ margin: 0 }} role="group" aria-label="Billing cycle">
+                <button
+                  type="button"
+                  className={`cine-billing-btn ${billingCycle === 'monthly' ? 'active' : ''}`}
+                  onClick={() => setBillingCycle('monthly')}
+                >
+                  Monthly
+                </button>
+                <button
+                  type="button"
+                  className={`cine-billing-btn ${billingCycle === 'annual' ? 'active' : ''}`}
+                  onClick={() => setBillingCycle('annual')}
+                >
+                  Annual <span className="cine-save-tag">Save 20%</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div className="cine-pricing-grid cine-reveal">
-            <div className="cine-plan-card">
+          <div className="aw-pricing-ledger aw-reveal">
+            <div className="aw-tier">
               <div className="cine-plan-name">Starter</div>
               <div className="cine-plan-desc">For boutique studios monitoring their core client roster.</div>
               <div className="cine-plan-price">${billingCycle === 'annual' ? '39' : '49'}</div>
@@ -1026,8 +1087,10 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="cine-plan-card featured">
-              <span className="cine-plan-badge">Most Popular</span>
+            <div className="aw-tier pro">
+              <span className="aw-mono-tag accent" style={{ alignSelf: 'flex-start', marginBottom: '12px' }}>
+                MOST POPULAR
+              </span>
               <div className="cine-plan-name">Agency Pro</div>
               <div className="cine-plan-desc">For scaling agencies delivering white-label SLAs and synthetic journeys.</div>
               <div className="cine-plan-price" style={{ color: 'var(--signal-orange-bright)' }}>
@@ -1047,7 +1110,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="cine-plan-card">
+            <div className="aw-tier">
               <div className="cine-plan-name">Enterprise</div>
               <div className="cine-plan-desc">For high-scale web ops teams managing hundreds of mission-critical properties.</div>
               <div className="cine-plan-price">${billingCycle === 'annual' ? '319' : '399'}</div>
@@ -1068,15 +1131,16 @@ export default function LandingPage() {
       </section>
 
       {/* =====================================================================
-          Chapter 9: Closing — Your Infrastructure, Always Watched
+          Chapter 9: Solar-Eclipse Closing Finale
          ===================================================================== */}
-      <section className="cine-closing">
-        <div className="cine-container cine-reveal" style={{ maxWidth: '780px' }}>
-          <div className="cine-chapter-kicker">08 // ALWAYS WATCHED</div>
-          <h2 className="cine-chapter-title" style={{ marginBottom: '20px' }}>
+      <section className="aw-finale">
+        <div className="aw-eclipse-arc" aria-hidden="true" />
+        <div className="cine-container aw-reveal" style={{ position: 'relative', zIndex: 2, maxWidth: '880px' }}>
+          <div className="aw-kicker" style={{ justifyContent: 'center' }}>08 · ALWAYS WATCHED</div>
+          <h2 className="aw-finale-title">
             Your infrastructure, <em>always watched.</em>
           </h2>
-          <p className="cine-chapter-desc" style={{ marginBottom: '36px' }}>
+          <p className="cine-chapter-desc" style={{ maxWidth: '580px', margin: '0 auto 40px' }}>
             Sleep through the night knowing every website, API, certificate and checkout flow is continuously verified across the globe.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap' }}>
@@ -1090,15 +1154,17 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* Colophon Footer */}
       <footer className="cine-footer">
         <div className="cine-container">
           <div className="cine-footer-grid">
             <div>
               <Link href="/" className="cine-brand" style={{ marginBottom: '16px' }}>
-                <span className="cine-brand-shield">
-                  <Shield size={17} strokeWidth={2.2} />
-                </span>
+                <img
+                  src="/branding/logo-icon.png"
+                  alt="SiteReliant"
+                  style={{ height: '32px', width: '32px', display: 'block', objectFit: 'contain' }}
+                />
                 <span className="cine-brand-text">
                   <span className="cine-brand-name">SiteReliant</span>
                   <span className="cine-brand-sub">Website Monitoring Platform</span>
@@ -1114,7 +1180,7 @@ export default function LandingPage() {
               <ul className="cine-footer-links">
                 <li><a href="#monitoring">Uptime &amp; SSL</a></li>
                 <li><a href="#security">Security Checks</a></li>
-                <li><a href="#dashboard">Product Console</a></li>
+                <li><a href="#dashboard">Command Deck</a></li>
                 <li><a href="#pricing">Pricing</a></li>
               </ul>
             </div>

@@ -1677,3 +1677,1467 @@
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   AWWWARDS-GRADE EDITORIAL CHAPTERS 2 - 9 (.aw-* Architecture)
+   ========================================================================== */
+
+.aw-section {
+  position: relative;
+  padding: 136px 0;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.07);
+  background: var(--obs-bg);
+}
+
+.aw-section.obsidian-deep {
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(249, 115, 22, 0.06) 0%, transparent 70%),
+    #050608;
+}
+
+.aw-section.crimson-wash {
+  background:
+    radial-gradient(50% 50% at 18% 40%, rgba(239, 68, 68, 0.11) 0%, transparent 70%),
+    #07070a;
+}
+
+.aw-section.emerald-wash {
+  background:
+    radial-gradient(50% 50% at 82% 25%, rgba(34, 197, 94, 0.08) 0%, transparent 70%),
+    #06080b;
+}
+
+/* Architectural Editorial Header */
+.aw-header-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 72px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.09);
+}
+
+.aw-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--signal-orange);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.aw-kicker::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--signal-orange);
+}
+
+.aw-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(44px, 5.4vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--warm-white);
+}
+
+.aw-display em {
+  font-style: italic;
+  color: var(--signal-orange);
+}
+
+.aw-lead {
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--warm-muted);
+  max-width: 440px;
+}
+
+.aw-micro-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--warm-dim);
+}
+
+.aw-mono-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--warm-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(245, 242, 235, 0.04);
+  border: 1px solid rgba(245, 242, 235, 0.09);
+}
+
+.aw-mono-tag.accent {
+  color: var(--signal-orange-bright);
+  border-color: rgba(249, 115, 22, 0.35);
+  background: rgba(249, 115, 22, 0.08);
+}
+
+/* ==========================================================================
+   Chapter 2: Sticky Outage Autopsy (03:14 AM Documentary Split)
+   ========================================================================== */
+.aw-autopsy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.aw-autopsy-sticky {
+  position: sticky;
+  top: 112px;
+}
+
+.aw-clock-panel {
+  margin-top: 36px;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(28, 12, 16, 0.72) 0%, rgba(10, 11, 15, 0.92) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.aw-clock-readout {
+  font-family: var(--font-mono);
+  font-size: clamp(38px, 4.4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--warm-white);
+  line-height: 1;
+  margin: 12px 0 8px;
+}
+
+.aw-clock-readout span {
+  color: #ef4444;
+}
+
+.aw-ecg-wrap {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(245, 242, 235, 0.08);
+}
+
+.aw-autopsy-beats {
+  display: flex;
+  flex-direction: column;
+}
+
+.aw-beat {
+  padding: 40px 0 40px 32px;
+  border-left: 1px solid rgba(245, 242, 235, 0.12);
+  border-bottom: 1px solid rgba(245, 242, 235, 0.07);
+  position: relative;
+  opacity: 0.42;
+  transition: opacity 0.45s ease, border-color 0.45s ease, transform 0.45s ease;
+  cursor: pointer;
+}
+
+.aw-beat:last-child {
+  border-bottom: none;
+}
+
+.aw-beat::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 48px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #27272a;
+  border: 2px solid #07070a;
+  transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.aw-beat.active,
+.aw-beat:hover {
+  opacity: 1;
+  border-left-color: rgba(239, 68, 68, 0.65);
+}
+
+.aw-beat.active::before,
+.aw-beat:hover::before {
+  background: #ef4444;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.85);
+  transform: scale(1.25);
+}
+
+.aw-beat-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #fca5a5;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aw-beat-title {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.06;
+  color: var(--warm-white);
+  margin-bottom: 12px;
+}
+
+.aw-beat-body {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--warm-muted);
+  max-width: 520px;
+}
+
+/* ==========================================================================
+   Chapter 3: The 4-Second Reflex — Kinetic Signal Rail + Live Payload
+   ========================================================================== */
+.aw-rail-wrap {
+  position: relative;
+  margin-bottom: 36px;
+}
+
+.aw-rail-track {
+  height: 2px;
+  background: rgba(245, 242, 235, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.aw-rail-beam {
+  height: 100%;
+  background: linear-gradient(90deg, #f97316 0%, #fbbf24 55%, #22c55e 100%);
+  transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.7);
+}
+
+.aw-reflex-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(245, 242, 235, 0.1);
+  border-bottom: 1px solid rgba(245, 242, 235, 0.1);
+}
+
+.aw-reflex-node {
+  padding: 34px 26px;
+  border-right: 1px solid rgba(245, 242, 235, 0.08);
+  text-align: left;
+  background: transparent;
+  transition: background 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.aw-reflex-node:last-child {
+  border-right: none;
+}
+
+.aw-reflex-node.active {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.11) 0%, rgba(249, 115, 22, 0.02) 100%);
+}
+
+.aw-reflex-num {
+  font-family: var(--font-serif);
+  font-size: 46px;
+  line-height: 1;
+  color: rgba(245, 242, 235, 0.22);
+  margin-bottom: 18px;
+  transition: color 0.3s ease;
+}
+
+.aw-reflex-node.active .aw-reflex-num {
+  color: var(--signal-orange);
+}
+
+.aw-reflex-title {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  color: var(--warm-white);
+  margin-bottom: 10px;
+}
+
+.aw-reflex-desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--warm-muted);
+}
+
+.aw-reflex-terminal {
+  padding: 22px 26px;
+  border-radius: 16px;
+  background: #080a0f;
+  border: 1px solid rgba(245, 242, 235, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+/* ==========================================================================
+   Chapter 4: Telemetry Oscilloscope Instrument
+   ========================================================================== */
+.aw-instrument {
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(16, 19, 26, 0.92) 0%, rgba(9, 11, 16, 0.96) 100%);
+  border: 1px solid rgba(245, 242, 235, 0.13);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.aw-inst-header {
+  padding: 18px 26px;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.aw-inst-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aw-inst-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--warm-muted);
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.aw-inst-tab.active {
+  color: var(--warm-white);
+  background: rgba(249, 115, 22, 0.12);
+  border-color: rgba(249, 115, 22, 0.45);
+}
+
+.aw-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.aw-led.green {
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.aw-inst-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aw-inst-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.9fr);
+}
+
+.aw-inst-main {
+  padding: 30px;
+  border-right: 1px solid rgba(245, 242, 235, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.aw-inst-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.aw-big-metric {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 3.4vw, 48px);
+  line-height: 1.05;
+  color: var(--warm-white);
+  margin-top: 6px;
+}
+
+.aw-big-metric.green { color: #22c55e; }
+.aw-big-metric.orange { color: var(--signal-orange-bright); }
+
+.aw-unit {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--warm-dim);
+  margin-left: 4px;
+}
+
+.aw-scope-box {
+  background: #06080c;
+  border: 1px solid rgba(245, 242, 235, 0.08);
+  border-radius: 16px;
+  padding: 18px 20px 12px;
+}
+
+.aw-scope-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.aw-scope-svg {
+  width: 100%;
+  height: 144px;
+  display: block;
+}
+
+.aw-led-matrix {
+  display: grid;
+  grid-template-columns: repeat(48, 1fr);
+  gap: 3px;
+  height: 44px;
+  align-items: end;
+}
+
+.aw-led-bar {
+  height: 100%;
+  border-radius: 3px;
+  background: rgba(34, 197, 94, 0.72);
+  border: none;
+  padding: 0;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.aw-led-bar.warn {
+  background: rgba(249, 115, 22, 0.85);
+  height: 76%;
+}
+
+.aw-led-bar.down {
+  background: rgba(239, 68, 68, 0.9);
+  height: 58%;
+}
+
+.aw-led-bar.hovered,
+.aw-led-bar:hover {
+  transform: scaleY(1.16);
+  background: #4ade80;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.7);
+}
+
+.aw-inst-ssl {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.aw-ring-wrap {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  margin: 4px auto 24px;
+}
+
+.aw-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.aw-ring-num {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--warm-white);
+}
+
+.aw-ring-unit {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--warm-dim);
+  margin-top: 4px;
+}
+
+.aw-ssl-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aw-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.07);
+  font-size: 12.5px;
+  color: var(--warm-dim);
+}
+
+.aw-spec-row strong {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--warm-white);
+  text-align: right;
+}
+
+/* ==========================================================================
+   Chapter 5: Live Security Protocol Theater
+   ========================================================================== */
+.aw-sec-theater {
+  border-radius: 22px;
+  background: #080a0f;
+  border: 1px solid rgba(245, 242, 235, 0.12);
+  overflow: hidden;
+  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.65);
+}
+
+.aw-sec-theater-bar {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.aw-run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #09090b;
+  background: var(--signal-orange);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.aw-run-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.aw-run-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.aw-spin {
+  animation: cineSpin 0.8s linear infinite;
+}
+
+.aw-sec-theater-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+}
+
+.aw-waterfall {
+  padding: 24px;
+  border-right: 1px solid rgba(245, 242, 235, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aw-waterfall-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 62px 104px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(245, 242, 235, 0.025);
+  border: 1px solid rgba(245, 242, 235, 0.06);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.aw-waterfall-row.active {
+  border-color: rgba(249, 115, 22, 0.55);
+  background: rgba(249, 115, 22, 0.08);
+}
+
+.aw-waterfall-row.pending {
+  opacity: 0.4;
+}
+
+.aw-wf-stage {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--warm-white);
+  font-weight: 600;
+}
+
+.aw-wf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #52525b;
+}
+
+.aw-wf-dot.done {
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.aw-wf-dot.active {
+  background: #f97316;
+  box-shadow: 0 0 12px #f97316;
+}
+
+.aw-wf-detail {
+  color: var(--warm-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aw-wf-latency {
+  color: var(--warm-dim);
+  text-align: right;
+}
+
+.aw-wf-badge {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.13);
+}
+
+.aw-waterfall-row.active .aw-wf-badge {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.16);
+}
+
+.aw-sec-scorecard {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.aw-grade-ring {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.14) 0%, transparent 70%);
+  box-shadow: 0 0 42px rgba(34, 197, 94, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.aw-grade-letter {
+  font-family: var(--font-serif);
+  font-size: 58px;
+  line-height: 1;
+  color: #4ade80;
+}
+
+.aw-grade-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--warm-muted);
+  margin-top: 6px;
+}
+
+.aw-sec-pill-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aw-sec-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(245, 242, 235, 0.03);
+  border: 1px solid rgba(245, 242, 235, 0.07);
+  font-size: 12.5px;
+  color: var(--warm-white);
+}
+
+/* ==========================================================================
+   Chapter 6: 3D Scroll-Unfolding Command Deck
+   ========================================================================== */
+.aw-deck-stage {
+  perspective: 1400px;
+}
+
+.aw-deck-frame {
+  border-radius: 22px;
+  background: #090b10;
+  border: 1px solid rgba(245, 242, 235, 0.14);
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.8), 0 0 80px rgba(249, 115, 22, 0.09);
+  overflow: hidden;
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.aw-deck-shell {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  min-height: 430px;
+}
+
+.aw-deck-sidebar {
+  background: #06070a;
+  border-right: 1px solid rgba(245, 242, 235, 0.08);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aw-deck-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--warm-muted);
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.aw-deck-nav-btn.active {
+  background: rgba(249, 115, 22, 0.14);
+  color: var(--warm-white);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+}
+
+.aw-deck-main {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.aw-deck-row-btn {
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.aw-deck-row-btn:hover {
+  background: rgba(249, 115, 22, 0.06);
+}
+
+.aw-inspector-strip {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(249, 115, 22, 0.07);
+  border: 1px solid rgba(249, 115, 22, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   Chapter 7: White-Label Agency Morph + Editorial Press Quotes
+   ========================================================================== */
+.aw-agency-morph {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 84px;
+}
+
+.aw-agency-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.aw-agency-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(245, 242, 235, 0.025);
+  border: 1px solid rgba(245, 242, 235, 0.09);
+  transition: all 0.25s ease;
+}
+
+.aw-agency-btn.active {
+  background: rgba(245, 242, 235, 0.055);
+  transform: translateX(6px);
+}
+
+.aw-agency-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.aw-agency-btn-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--warm-white);
+}
+
+.aw-agency-btn-domain {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--warm-dim);
+}
+
+.aw-agency-copy {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--warm-muted);
+}
+
+.aw-portal-preview {
+  border-radius: 20px;
+  background: #0a0d13;
+  border: 1px solid rgba(245, 242, 235, 0.14);
+  overflow: hidden;
+  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.7);
+  transition: border-color 0.35s ease;
+}
+
+.aw-portal-chrome {
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.aw-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.aw-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.aw-portal-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(245, 242, 235, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--warm-white);
+}
+
+.aw-portal-content {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.aw-portal-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.aw-portal-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: #09090b;
+  transition: background 0.35s ease;
+}
+
+.aw-portal-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--warm-white);
+}
+
+.aw-portal-sub {
+  font-size: 12px;
+  color: var(--warm-dim);
+}
+
+.aw-portal-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.32);
+  font-size: 12px;
+  font-weight: 600;
+  color: #86efac;
+}
+
+.aw-portal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.aw-portal-stat {
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(245, 242, 235, 0.025);
+  border: 1px solid rgba(245, 242, 235, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aw-portal-stat span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--warm-dim);
+}
+
+.aw-portal-stat strong {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--warm-white);
+}
+
+.aw-portal-report-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(245, 242, 235, 0.03);
+  border: 1px dashed rgba(245, 242, 235, 0.14);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--warm-muted);
+}
+
+/* Editorial Pull-Quote Strip (replaces generic 3-box testimonials) */
+.aw-editorial-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(245, 242, 235, 0.1);
+}
+
+.aw-pull-quote {
+  padding: 36px 28px 16px;
+  border-right: 1px solid rgba(245, 242, 235, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.aw-pull-quote:last-child {
+  border-right: none;
+}
+
+.aw-pull-text {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--warm-white);
+}
+
+/* ==========================================================================
+   Chapter 8: Architectural Pricing Ledger
+   ========================================================================== */
+.aw-pricing-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(245, 242, 235, 0.12);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #080a0f;
+}
+
+.aw-tier {
+  padding: 40px 32px;
+  border-right: 1px solid rgba(245, 242, 235, 0.08);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.aw-tier:last-child {
+  border-right: none;
+}
+
+.aw-tier.pro {
+  background:
+    radial-gradient(90% 55% at 50% 0%, rgba(249, 115, 22, 0.16) 0%, transparent 72%),
+    #0b0e15;
+}
+
+/* ==========================================================================
+   Chapter 9: Solar-Eclipse Closing Finale
+   ========================================================================== */
+.aw-finale {
+  position: relative;
+  padding: 160px 0 140px;
+  text-align: center;
+  overflow: hidden;
+  background: #050608;
+}
+
+.aw-eclipse-arc {
+  position: absolute;
+  left: 50%;
+  bottom: -240px;
+  transform: translateX(-50%);
+  width: min(1100px, 140vw);
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(249, 115, 22, 0.34) 0%, rgba(249, 115, 22, 0.08) 42%, transparent 72%);
+  border-top: 1px solid rgba(251, 146, 60, 0.55);
+  box-shadow: 0 -24px 90px rgba(249, 115, 22, 0.25);
+  pointer-events: none;
+}
+
+.aw-finale-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(50px, 7.2vw, 108px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--warm-white);
+  margin-bottom: 24px;
+}
+
+.aw-finale-title em {
+  font-style: italic;
+  color: var(--signal-orange);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints for .aw-* Chapters
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .aw-header-split,
+  .aw-autopsy-grid,
+  .aw-inst-body,
+  .aw-sec-theater-grid,
+  .aw-agency-morph,
+  .aw-editorial-quotes,
+  .aw-pricing-ledger {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-autopsy-sticky {
+    position: static;
+  }
+
+  .aw-reflex-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .aw-inst-main,
+  .aw-waterfall,
+  .aw-pull-quote,
+  .aw-tier {
+    border-right: none;
+    border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+  }
+
+  .aw-deck-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-deck-sidebar {
+    border-right: none;
+    border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+    flex-direction: row;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .aw-section {
+    padding: 84px 0;
+  }
+
+  .aw-header-split {
+    margin-bottom: 42px;
+    gap: 20px;
+  }
+
+  .aw-reflex-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-reflex-node {
+    border-right: none;
+    border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+    padding: 24px 18px;
+  }
+
+  .aw-inst-kpi-row,
+  .aw-portal-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-led-matrix {
+    grid-template-columns: repeat(24, 1fr);
+  }
+
+  .aw-waterfall-row {
+    grid-template-columns: 96px 1fr;
+    gap: 8px;
+  }
+
+  .aw-wf-latency {
+    text-align: left;
+  }
+
+  .aw-finale {
+    padding: 108px 0 96px;
+  }
+}
+
+
+/* ==========================================================================
+   FULL-BLEED EDGE-TO-EDGE VIEWPORT + KINETIC AWWWARDS MOTION OVERRIDES
+   ========================================================================== */
+
+/* Fill the entire wide viewport instead of trapping content in a narrow 1280px box */
+.cine-container {
+  max-width: 1840px !important;
+  padding: 0 clamp(22px, 4.5vw, 84px) !important;
+}
+
+/* Full-bleed 100vw x 100vh Three.js WebGL backdrop inside Hero */
+.cine-globe-fullbleed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cine-globe-fullbleed canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.cine-hero-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+  min-height: calc(100vh - 210px);
+}
+
+.cine-hero-title {
+  font-size: clamp(64px, 7.6vw, 126px) !important;
+  line-height: 0.93 !important;
+}
+
+.cine-hero-desc {
+  font-size: clamp(16px, 1.15vw, 19px) !important;
+  max-width: 540px !important;
+}
+
+/* Right stage becomes a pure floating HUD layer over the full-bleed WebGL globe */
+.cine-hero-stage {
+  min-height: 520px;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cine-sim-bar {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  align-self: flex-end;
+}
+
+.cine-hud-stack {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  width: 310px !important;
+}
+
+/* Continuous subtle floating motion on active HUD cards */
+@keyframes awHudFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.cine-hud-card.active {
+  animation: awHudFloat 5.5s ease-in-out infinite;
+}
+
+.cine-hud-card.diag.active {
+  animation-delay: 0.9s;
+}
+
+.cine-hud-card.restored.active {
+  animation-delay: 1.8s;
+}
+
+/* Bottom-left Scroll to Explore indicator (matching concept render) */
+.aw-scroll-cue {
+  position: absolute;
+  left: clamp(22px, 4.5vw, 84px);
+  bottom: 106px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: var(--warm-dim);
+  text-transform: uppercase;
+}
+
+.aw-scroll-mouse {
+  width: 18px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 235, 0.3);
+  position: relative;
+}
+
+.aw-scroll-wheel {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--signal-orange);
+  transform: translateX(-50%);
+  animation: awScrollWheel 1.8s ease-in-out infinite;
+}
+
+@keyframes awScrollWheel {
+  0% { transform: translate(-50%, 0); opacity: 1; }
+  75% { transform: translate(-50%, 11px); opacity: 0.15; }
+  100% { transform: translate(-50%, 0); opacity: 0; }
+}
+
+/* Infinite Live Telemetry Marquee Ribbon */
+.aw-ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: #040507;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+  padding: 15px 0;
+  position: relative;
+}
+
+.aw-ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  width: max-content;
+  animation: awTicker 32s linear infinite;
+}
+
+.aw-ticker-wrap:hover .aw-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes awTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.aw-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--warm-muted);
+  white-space: nowrap;
+}
+
+.aw-ticker-item strong {
+  color: var(--warm-white);
+  font-weight: 600;
+}
+
+.aw-ticker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.aw-ticker-dot.orange {
+  background: var(--signal-orange);
+  box-shadow: 0 0 8px var(--signal-orange);
+}
+
+/* Animated ECG Pulse & Breathing Solar Eclipse */
+@keyframes awEcgDash {
+  0% { stroke-dashoffset: 340; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.aw-ecg-live {
+  stroke-dasharray: 340;
+  animation: awEcgDash 2.6s linear infinite;
+}
+
+@keyframes awEclipsePulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.aw-eclipse-arc {
+  animation: awEclipsePulse 7s ease-in-out infinite;
+}
+
+@media (max-width: 1120px) {
+  .cine-hero-grid {
+    grid-template-columns: 1fr !important;
+    min-height: auto;
+  }
+  .cine-hero-stage {
+    min-height: auto;
+    align-items: center !important;
+  }
+  .cine-sim-bar {
+    align-self: center;
+  }
+  .cine-hud-stack {
+    width: 100% !important;
+  }
+  .aw-scroll-cue {
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   GPU COMPOSITOR CLEANUP & KINETIC MASKED TEXT CHOREOGRAPHY
+   ========================================================================== */
+
+/* Disable full-screen fixed SVG feTurbulence overlay that causes compositor lag over WebGL */
+.cine-grain {
+  display: none !important;
+}
+
+/* Lighter compositor on floating HUD cards for 60fps smooth scroll */
+.cine-hud-card {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  will-change: transform, opacity;
+}
+
+/* Masked Word-by-Word Kinetic Reveal (Hero & Headlines) */
+.aw-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.aw-word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Subtle shimmering golden-orange highlight on "Never Sleeps." */
+@keyframes awOrangeShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.aw-shimmer-orange {
+  background: linear-gradient(
+    90deg,
+    #f97316 0%,
+    #fb923c 25%,
+    #fed7aa 50%,
+    #f97316 75%,
+    #ea580c 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: awOrangeShimmer 6s linear infinite;
+}
